@@ -23,9 +23,8 @@ function parse(meshCode: string): string {
 const digit = (code: string, i: number) => (i < code.length ? code.charCodeAt(i) - 48 : 0);
 
 function axis(code: string, o: number): number[] {
-  const ds = [digit(code, o * 2) * 10 + digit(code, o * 2 + 1)];
-  for (let i = 4 + o; i < code.length; i += 2) ds.push(digit(code, i));
-  return ds;
+  const head = digit(code, o * 2) * 10 + digit(code, o * 2 + 1);
+  return [head, digit(code, 4 + o), digit(code, 6 + o)].slice(0, code.length / 2 - 1);
 }
 
 function origin(meshCode: string) {
