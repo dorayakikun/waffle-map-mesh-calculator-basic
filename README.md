@@ -13,7 +13,7 @@ For details of specifications, please see [地域メッシュ (Wikipedia)](https
 
 ## Requirements
 
-- Node.js 22 or 24 (`>=22.12.0`)
+- Node.js 22, 24, or 26 (`>=22.12.0`)
 
 ## Installation
 

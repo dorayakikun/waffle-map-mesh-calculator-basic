@@ -6,7 +6,3 @@ export interface Bounds {
   leftTop: LatLng;
   rightBottom: LatLng;
 }
-export interface Point {
-  value: number;
-  maxDigit: number;
-}
