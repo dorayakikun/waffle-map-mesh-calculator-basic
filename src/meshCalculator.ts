@@ -48,14 +48,14 @@ function shift(ds: number[], delta: number): number[] {
   for (let k = Math.min(Math.abs(delta), 20); k > 0 && ds[1] > 7; k--) {
     rest -= s;
     let i = ds.length - 1;
-    for (ds[i] += s; i && (s > 0 ? ds[i] >= RADIX[i] : ds[i] < 0); i--) {
+    for (ds[i] += s; i > 0 && (s > 0 ? ds[i] >= RADIX[i] : ds[i] < 0); i--) {
       ds[i] = s > 0 ? 0 : RADIX[i] - 1;
       ds[i - 1] += s;
     }
   }
   if (ds[1] > 7) return ds;
   let n = ds.reduce((acc, d, i) => acc * RADIX[i] + d) + rest;
-  for (let i = ds.length - 1; i; i--) {
+  for (let i = ds.length - 1; i > 0; i--) {
     const q = Math.floor(n / RADIX[i]);
     ds[i] = n - q * RADIX[i];
     n = q;
