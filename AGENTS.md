@@ -24,7 +24,7 @@ TypeScript library for Japanese standard regional mesh codes (JIS X 0410 / 地�
 
 ## Environment
 
-- Node.js: 22.x or 24.x (`>=22.12.0`, `.nvmrc`: `24`)
+- Node.js: 22.x, 24.x, or 26.x (`>=22.12.0`, `.nvmrc`: `26`)
 - Package manager: npm
 
 ## Commands
@@ -50,13 +50,8 @@ npm run test:mutation:diff # Run diff-driven mutation tests (--since origin/main
 ## Architecture
 
 - `src/index.ts`: Public exports (`toMeshCode`, `toCenterLatLng`, `toBounds`, `offset`, `scaleFrom`, `SCALES`, `Bounds`, `LatLng`)
-- `src/meshCalculator.ts`: Dispatches by mesh code length (4 / 6 / 8 digits, hyphens stripped) or scale (1 / 2 / 3)
-- `src/firstMeshCalculator.ts`: 1st mesh (4 digits, ~80km × 80km)
-- `src/secondMeshCalculator.ts`: 2nd mesh (6 digits, 8×8 subdivision, digits 0–7)
-- `src/thirdMeshCalculator.ts`: 3rd mesh (8 digits, 10×10 subdivision, digits 0–9)
-- `src/pointCalculator.ts`: Carry/borrow propagation for hierarchical mesh offsets
-- `src/constants.ts`: Max digits per level (`FIRST_MAX_DIGIT = 99`, `SECOND_MAX_DIGIT = 7`, `THIRD_MAX_DIGIT = 9`)
-- `src/types.ts`: `LatLng`, `Bounds`, `Point`
+- `src/meshCalculator.ts`: All mesh logic for 1st (4 digits, ~80km), 2nd (6 digits, 8×8, digits 0–7), and 3rd (8 digits, 10×10) meshes, dispatched by code length (hyphens stripped) or scale (1 / 2 / 3); O(1) carry/borrow propagation for offsets
+- `src/types.ts`: `LatLng`, `Bounds`
 - `src/__tests__/`: Unit tests and `fast-check` property-based tests
 - `scripts/mutator.mjs`: Diff-driven in-memory Oxc mutation test runner (`scripts/mutator/`)
 - `scripts/check-docs-sync.mjs`: Verifies documentation matches repository state

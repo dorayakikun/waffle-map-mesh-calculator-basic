@@ -7,14 +7,7 @@ import { hashFiles, loadCache, makeCacheKey, saveCache } from "./mutator/cache.m
 import { getChangedLinesSince } from "./mutator/diff.mjs";
 import { instrumentFile } from "./mutator/instrument.mjs";
 
-const DEFAULT_TARGETS = [
-  "src/constants.ts",
-  "src/firstMeshCalculator.ts",
-  "src/meshCalculator.ts",
-  "src/pointCalculator.ts",
-  "src/secondMeshCalculator.ts",
-  "src/thirdMeshCalculator.ts",
-];
+const DEFAULT_TARGETS = ["src/meshCalculator.ts"];
 
 function parseArgs(argv) {
   const opts = {
